@@ -1,0 +1,13 @@
+{
+  "name": "simple-organizer",
+  "version": "1.0.0",
+  "description": "Um simples organizador de tarefas",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server . -p 8082 -o login.html",
+    "start": "npx http-server . -p 8082"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

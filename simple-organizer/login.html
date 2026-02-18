@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #0f1115;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .login-card {
+            background: #1e222a;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d333b;
+            text-align: center;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header h1 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #8a8d91;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #8a8d91;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #2d333b;
+            border: 1px solid #3d444d;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #7b68ee;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #7b68ee;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #6a56e0;
+        }
+
+        .login-footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #8a8d91;
+        }
+
+        .login-footer a {
+            color: #7b68ee;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logo-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #7b68ee, #ff3d57);
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="logo-box">T</div>
+        <div class="login-header">
+            <h1>Gerencie com Eficiência</h1>
+            <p>Faça login para acessar suas tarefas em qualquer lugar.</p>
+        </div>
+        <form id="login-form">
+            <div class="form-group">
+                <label>ENDEREÇO DE E-MAIL</label>
+                <input type="email" placeholder="samira@exemplo.com" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>SENHA</label>
+                <input type="password" placeholder="••••••••" id="password" required>
+            </div>
+            <button type="submit" class="btn-login">LOGIN</button>
+        </form>
+        <div class="login-footer">
+            Não tem uma conta? <a href="#">Cadastre-se grátis</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            // Simulando login
+            localStorage.setItem('taskflow_user', email);
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

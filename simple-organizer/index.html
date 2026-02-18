@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Organize sua Vida</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="clickup-layout">
+    <header class="top-workspace-bar">
+        <div class="workspace-side">
+            <div class="workspace-name">
+                <span class="avatar-s">S</span>
+                <span>Samira Costa's Workspace</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar tarefas..." id="search-input">
+        </div>
+        <div class="top-actions">
+            <!-- Espaço reservado -->
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="nav-sidebar">
+            <div class="nav-header">
+                <button class="btn-create"><i class="fas fa-plus"></i> Criar Tarefa</button>
+            </div>
+
+            <div class="nav-tree">
+                <div class="tree-section">
+                    <div class="section-title">Espaços</div>
+
+                    <div class="tree-node" data-space="All">
+                        <i class="fas fa-th-list"></i> Todas as tarefas
+                    </div>
+
+                    <div class="tree-node active" data-space="Equipe">
+                        <span class="avatar-e">E</span> Espaço da equipe
+                    </div>
+
+                    <div class="project-list">
+                        <div class="project-item active" data-space="Projeto 1">
+                            <i class="fas fa-tasks"></i> Projeto 1 <span class="count">0</span>
+                        </div>
+                        <div class="project-item" data-space="Projeto 2">
+                            <i class="fas fa-tasks"></i> Projeto 2 <span class="count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container" id="theme-btn">
+                    <i class="fas fa-moon"></i> <span>Modo Escuro</span>
+                </div>
+
+                <div class="user-menu-container">
+                    <div class="user-profile-trigger" id="profile-menu-trigger">
+                        <span class="avatar-s" id="avatar-initials">SC</span>
+                        <span class="user-name-text">Samira Costa</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </div>
+
+                    <div class="user-dropdown-popup" id="profile-dropdown">
+                        <div class="dropdown-user-info">
+                            <span class="user-full-email" id="dropdown-email">samira@exemplo.com</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Sair do TaskFlow
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-canvas">
+            <header class="main-header">
+                <div class="breadcrumbs">
+                    <span class="avatar-e mini">E</span> Espaço da equipe / Projeto 1
+                </div>
+                <button id="clear-done" class="btn-text">Limpar Concluídas</button>
+            </header>
+
+            <form class="quick-add-bar" id="quick-add">
+                <input type="text" id="task-input" placeholder="O que precisa ser feito?" autocomplete="off" required>
+                <input type="date" id="due-date-input">
+                <select id="priority-select">
+                    <option value="low">Baixa</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="high">Alta</option>
+                    <option value="urgent">Urgente</option>
+                </select>
+                <button type="submit">ADICIONAR</button>
+            </form>
+
+            <div class="content-scroll">
+                <div class="task-group">
+                    <div class="status-header todo">
+                        <i class="fas fa-chevron-down"></i> A FAZER <span id="todo-count">0</span>
+                    </div>
+                    <div id="todo-list-container"></div>
+                </div>
+
+                <div class="task-group">
+                    <div class="status-header done">
+                        <i class="fas fa-chevron-down"></i> CONCLUÍDO <span id="done-count">0</span>
+                    </div>
+                    <div id="done-list-container"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
